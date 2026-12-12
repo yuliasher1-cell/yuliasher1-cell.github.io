@@ -65,6 +65,12 @@
   .card ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); }
   .card li { margin: 0 0 8px; }
   .card li b { color: var(--text); font-weight: 600; }
+  .card.wide { grid-column: 1 / -1; }
+  .wide-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin-bottom: 16px; }
+  .wide-body ul { margin: 0; }
+  @media (max-width: 720px) { .wide-body { grid-template-columns: 1fr; } }
+  .shot { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; margin: 0 0 14px; }
+  .wide-body .shot { margin: 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
   .tag { font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); }
 
@@ -148,6 +154,25 @@
         <div class="tags"><span class="tag">Python</span><span class="tag">LLM-as-judge</span><span class="tag">Langfuse</span><span class="tag">Gemini</span><span class="tag">AI agents</span></div>
       </article>
 
+      <article class="card wide" data-view="ai">
+        <div class="card-head">
+          <h3><a href="https://github.com/yuliasher1-cell/agent-telemetry-hook" rel="noopener">agent-telemetry-hook — Usage &amp; Cost Dashboards for AI Agents</a></h3>
+          <a class="ext" href="https://github.com/yuliasher1-cell/agent-telemetry-hook" aria-label="Open on GitHub" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+        </div>
+        <div class="wide-body">
+          <ul>
+            <li>Post-execution hook: after every agent run it sends <b>tokens, estimated cost, duration, LLM and tool calls, errors</b></li>
+            <li>Vendor-neutral pipeline: <b>OpenTelemetry (OTLP) → OTel Collector → Prometheus → Grafana</b>; switching to Datadog or Grafana Cloud is one exporter setting</li>
+            <li>Grafana dashboards with error rate, cost per model and <b>p50/p95 latency</b> per agent; plugged into agent-vs-agent QA to compare runs per scenario and release</li>
+            <li>Ready hook for <b>Claude Code</b>: reads the session transcript incrementally and reports every turn</li>
+            <li>Designed to <b>never break the agent</b>: collector down, 5xx or slow — the run still finishes; covered by 20 pytest tests with a fake OTLP collector</li>
+          </ul>
+          <a href="https://github.com/yuliasher1-cell/agent-telemetry-hook" rel="noopener"><img class="shot" src="grafana.jpg" alt="Grafana dashboard: agent runs, error rate, tokens, estimated cost, p95 duration and tool calls" loading="lazy"></a>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">OpenTelemetry</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Docker</span><span class="tag">pytest</span><span class="tag">Claude Code</span></div>
+      </article>
+
+
       <article class="card" data-view="qa ai">
         <div class="card-head">
           <h3><a href="https://github.com/yuliasher1-cell/toolshop-qa" rel="noopener">toolshop-qa — Playwright Framework for an E-commerce App</a></h3>
@@ -191,6 +216,20 @@
         <div class="tags"><span class="tag">Python</span><span class="tag">LLM-as-judge</span><span class="tag">Langfuse</span></div>
       </article>
 
+      <article class="card" data-view="qa">
+        <div class="card-head">
+          <h3><a href="https://github.com/yuliasher1-cell/agent-telemetry-hook" rel="noopener">agent-telemetry-hook — Monitoring Dashboards</a></h3>
+          <a class="ext" href="https://github.com/yuliasher1-cell/agent-telemetry-hook" aria-label="Open on GitHub" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+        </div>
+        <a href="https://github.com/yuliasher1-cell/agent-telemetry-hook" rel="noopener"><img class="shot" src="grafana.jpg" alt="Grafana dashboard: agent runs, error rate, tokens, estimated cost, p95 duration and tool calls" loading="lazy"></a>
+        <ul>
+          <li>Hook that reports every agent run to <b>Grafana</b> via OpenTelemetry and Prometheus: runs, errors, tokens, cost, p95 latency</li>
+          <li>Fail-safe by design and covered by <b>20 pytest tests</b> with a fake collector</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">OpenTelemetry</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+      </article>
+
+
     </div>
   </section>
 
@@ -201,6 +240,7 @@
       <div data-view="qa ai"><h3>Test Automation</h3><p>Playwright, TypeScript, Python, pytest (fixtures, parametrization, markers, xdist), Page Object Model, GUI Master</p></div>
       <div data-view="qa ai"><h3>API Testing</h3><p>REST, Postman, SoapUI, contract testing with Zod schemas, HTTP mocking with respx</p></div>
       <div data-view="qa"><h3>Testing Methods</h3><p>Regression, end-to-end, integration, functional, usability, accessibility (axe-core), requirements analysis, bug reporting</p></div>
+      <div data-view="qa ai"><h3>Observability</h3><p>OpenTelemetry, Prometheus, Grafana dashboards, Langfuse tracing</p></div>
       <div data-view="qa ai"><h3>Data &amp; Logs</h3><p>SQL (test data preparation and result validation), Kibana</p></div>
       <div data-view="qa ai"><h3>CI/CD &amp; Tools</h3><p>GitHub Actions, Docker, Git, Allure, JIRA, HP QC, SAP</p></div>
       <div data-view="qa ai"><h3>Languages</h3><p>Russian, Ukrainian, Czech, English</p></div>
